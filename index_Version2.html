@@ -1,0 +1,218 @@
+name=index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarAI - Find Your Perfect Scholarship</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='75' font-size='90'>🎓</text></svg>">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <!-- SVG Logo -->
+                    <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Graduation Cap -->
+                        <path d="M 50 20 L 30 35 L 30 45 Q 30 55 50 65 Q 70 55 70 45 L 70 35 Z" fill="white" stroke="white" stroke-width="2"/>
+                        <!-- Cap Top -->
+                        <ellipse cx="50" cy="20" rx="20" ry="8" fill="white"/>
+                        <!-- Tassel -->
+                        <line x1="50" y1="20" x2="50" y2="70" stroke="white" stroke-width="2"/>
+                        <!-- Book -->
+                        <rect x="25" y="50" width="50" height="25" fill="none" stroke="white" stroke-width="2" rx="3"/>
+                        <line x1="50" y1="50" x2="50" y2="75" stroke="white" stroke-width="2"/>
+                        <!-- AI Symbol -->
+                        <circle cx="35" cy="60" r="3" fill="white"/>
+                        <circle cx="50" cy="60" r="3" fill="white"/>
+                        <circle cx="65" cy="60" r="3" fill="white"/>
+                        <path d="M 35 63 Q 50 68 65 63" stroke="white" stroke-width="1.5" fill="none"/>
+                    </svg>
+                    <h1>ScholarAI</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#scholarships">Scholarships</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="menu-toggle" id="menuToggle">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Background -->
+    <section id="home" class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h2>Find Your Perfect Scholarship with AI</h2>
+                <p>Discover scholarship opportunities tailored to your profile using artificial intelligence</p>
+                <button class="btn btn-primary" onclick="scrollToSection('scholarships')">🚀 Get Started</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search & Filter Section -->
+    <section id="scholarships" class="scholarships-section">
+        <div class="container">
+            <h2>🔍 Search Scholarships</h2>
+            
+            <div class="filter-container">
+                <div class="filter-group">
+                    <label for="degreeFilter">Degree Level</label>
+                    <select id="degreeFilter" onchange="applyFilters()">
+                        <option value="">All Degrees</option>
+                        <option value="undergraduate">Undergraduate</option>
+                        <option value="graduate">Graduate</option>
+                        <option value="postdoc">Postdoc</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="fieldFilter">Field of Study</label>
+                    <select id="fieldFilter" onchange="applyFilters()">
+                        <option value="">All Fields</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="medicine">Medicine</option>
+                        <option value="business">Business</option>
+                        <option value="arts">Arts & Humanities</option>
+                        <option value="science">Science</option>
+                        <option value="technology">Technology</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="amountFilter">Amount Range</label>
+                    <select id="amountFilter" onchange="applyFilters()">
+                        <option value="">Any Amount</option>
+                        <option value="1000-5000">$1,000 - $5,000</option>
+                        <option value="5000-10000">$5,000 - $10,000</option>
+                        <option value="10000-50000">$10,000 - $50,000</option>
+                        <option value="50000">$50,000+</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="searchInput">Search</label>
+                    <input type="text" id="searchInput" placeholder="Search scholarships..." onkeyup="applyFilters()">
+                </div>
+
+                <button class="btn btn-secondary" onclick="applyFilters()">🔍 Apply Filters</button>
+                <button class="btn btn-outline" onclick="resetFilters()">🔄 Reset</button>
+            </div>
+
+            <!-- Scholarships Grid -->
+            <div class="scholarships-grid" id="scholarshipsGrid">
+                <!-- Scholarships will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <h2>✨ Why Choose ScholarAI?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI-Powered Matching</h3>
+                    <p>Our advanced algorithms match you with scholarships based on your unique profile and achievements.</p>
+                    <button class="btn btn-primary-small" onclick="showFeatureInfo('AI matching feature')">Learn More</button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Comprehensive Database</h3>
+                    <p>Access thousands of scholarships from universities, governments, and private organizations worldwide.</p>
+                    <button class="btn btn-primary-small" onclick="showFeatureInfo('1000+ scholarships')">Explore</button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Save Money</h3>
+                    <p>Find full-ride scholarships and funding opportunities to minimize your education costs.</p>
+                    <button class="btn btn-primary-small" onclick="showFeatureInfo('Average savings $50,000')">View Stats</button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>Save Time</h3>
+                    <p>Skip the endless searching and get personalized recommendations in seconds.</p>
+                    <button class="btn btn-primary-small" onclick="showFeatureInfo('Find in 5 minutes')">Get Started</button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Global Opportunities</h3>
+                    <p>Explore scholarships from institutions around the world, not just your local area.</p>
+                    <button class="btn btn-primary-small" onclick="showFeatureInfo('150+ countries available')">Browse Global</button>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Easy to Use</h3>
+                    <p>Simple, intuitive interface designed for students at all tech levels.</p>
+                    <button class="btn btn-primary-small" onclick="showFeatureInfo('Mobile-friendly')">Try Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scholarship Modal -->
+    <div id="scholarshipModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalBody">
+                <!-- Scholarship details loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section with Background -->
+    <section id="contact" class="contact-section">
+        <div class="contact-background"></div>
+        <div class="container">
+            <h2>📧 Get In Touch</h2>
+            <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                <div class="form-group">
+                    <input type="text" id="contactName" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="contactEmail" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="contactMessage" placeholder="Your Message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">📧 Send Message</button>
+                <p class="form-message" id="formMessage" style="display: none; margin-top: 1rem; text-align: center;"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 ScholarAI. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#home">Privacy Policy</a>
+                <a href="#home">Terms of Service</a>
+                <a href="#home">About Us</a>
+            </div>
+            <div class="footer-social">
+                <a href="#" onclick="handleSocialClick('facebook')">🔗 Facebook</a>
+                <a href="#" onclick="handleSocialClick('twitter')">🐦 Twitter</a>
+                <a href="#" onclick="handleSocialClick('linkedin')">💼 LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
